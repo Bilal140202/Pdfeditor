@@ -1,45 +1,27 @@
-﻿<div align="center">
-  <img src="https://via.placeholder.com/1200x300/3498db/ffffff?text=Pdfeditor+-+Lightweight+Client-Side+PDF+Editor" alt="Pdfeditor Banner" width="100%" />
-  <br />
-  <h1>📄 Pdfeditor</h1>
-  <p><strong>A Lightweight, Privacy-First, Client-Side PDF Editing Solution</strong></p>
+# PDF Reader Pro
 
-  <p>
-    <img src="https://img.shields.io/badge/Tech-Vanilla%20JS-F7DF1E?style=for-the-badge&logo=javascript" alt="Vanilla JS" />
-    <img src="https://img.shields.io/badge/PWA-Supported-6C63FF?style=for-the-badge&logo=pwa" alt="PWA" />
-    <img src="https://img.shields.io/badge/Privacy-100%25-brightgreen?style=for-the-badge" alt="Privacy" />
-    <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" />
-  </p>
-</div>
+A static, installable PDF reader/editor that runs in the browser. Plain HTML, CSS and JavaScript with a service worker, so it works offline once loaded. No build step, no backend.
 
----
+## What exists
 
-## 🌟 Overview
-**Pdfeditor** is a minimalist, high-performance PDF editing application designed to run entirely within the user's browser. By leveraging client-side technologies, Pdfeditor ensures maximum privacy and speed, allowing users to modify, annotate, and manage PDF documents without uploading them to any server. With full PWA support, Pdfeditor is available offline and on any device.
+- `index.html` - the main app shell; `js/app.js` is the controller that wires up the modules in `js/modules/`.
+- `manifest.json` - makes it installable as a PWA (standalone display).
+- `service-worker.js` - caches the shell for offline use.
+- `css/` - `main.css`, `components.css`, `themes.css`.
+- Three extra entry points from development: `simple.html`, `test.html` and `working.html`.
 
-## 🚀 Key Features
-- 🛡️ **Privacy First:** 100% client-side processing; your files never leave your device.
-- 📱 **PWA Support:** Installable on desktop and mobile with full offline functionality.
-- ⚡ **Ultra-Lightweight:** No heavy frameworks; built with Vanilla JS for near-instant load times.
-- 🖊️ **Intuitive Editing:** Simple yet powerful tools for annotating and modifying PDF documents.
-- 🌐 **Cross-Platform:** Works seamlessly in any modern web browser.
-- 📦 **Zero Dependencies:** Optimized for reliability and long-term maintenance.
+## Run it
 
-## 🛠️ Technology Stack
-- **Frontend:** Vanilla HTML5, CSS3, ES6+ JavaScript.
-- **Service Worker:** Offline caching and background synchronization.
-- **Web App Manifest:** Seamless installation experience.
-- **Architecture:** Client-side document manipulation.
+Serve the folder (a service worker needs `http://localhost` or https, not `file://`):
 
-## 📦 Getting Started
-`ash
-# Clone the repository
-git clone https://github.com/Bilal140202/Pdfeditor.git
+```bash
+python3 -m http.server 8080
+# open http://localhost:8080
+```
 
-# Open index.html in your browser
-# OR serve with a local web server
-npx serve .
-`
+## What it does not do
 
-## 📜 License
-This project is licensed under the MIT License.
+- The manifest's icons point at placeholder URLs, so an installed copy gets a generic icon until you add real ones.
+- The four HTML entry points are different stages of the same app; `index.html` is the one to use, the others are scratch.
+- Nothing is signed or published; there is no store listing.
+- Prototype from May 2026. `Pdfcanvas` is the Next.js rebuild of the same idea.
